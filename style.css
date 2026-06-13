@@ -1,0 +1,497 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Liquid Glass palette */
+  --pink: #ff6b9d;
+  --pink-soft: #ff8fab;
+  --purple: #a855f7;
+  --purple-deep: #7c3aed;
+  --cyan: #22d3ee;
+  --cyan-soft: #67e8f9;
+  --blue: #6366f1;
+
+  --text-light: #f8fafc;
+  --text-gray: rgba(248, 250, 252, 0.65);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-hover: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-border-strong: rgba(255, 255, 255, 0.4);
+  --border-radius: 28px;
+  --blur: 24px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f0c29 0%, #1a1035 40%, #0c1a2e 100%);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Цветные "жидкие" пятна на фоне */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.7;
+  animation: float 12s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 450px;
+  height: 450px;
+  background: var(--pink);
+  top: -10%;
+  left: -5%;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--cyan);
+  top: 40%;
+  right: -10%;
+  animation-delay: -4s;
+}
+
+.blob-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--purple);
+  bottom: -10%;
+  left: 30%;
+  animation-delay: -8s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--pink-soft), var(--cyan), var(--purple));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+header p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Cards grid */
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+/* Glass card */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-strong);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(168, 85, 247, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Popular card — ярче и с градиентной рамкой */
+.card.popular {
+  transform: scale(1.05);
+  z-index: 2;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--glass-bg-hover), var(--glass-bg-hover)) padding-box,
+    linear-gradient(135deg, var(--pink), var(--purple), var(--cyan)) border-box;
+  box-shadow:
+    0 20px 60px rgba(168, 85, 247, 0.25),
+    0 0 60px rgba(34, 211, 238, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.card.popular:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow:
+    0 30px 70px rgba(168, 85, 247, 0.35),
+    0 0 80px rgba(255, 107, 157, 0.2);
+}
+
+.popular-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  z-index: 3;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Card header */
+.card-header {
+  padding: 35px 30px 25px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.plan-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.plan-icon i {
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, var(--cyan), var(--pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.price {
+  margin-bottom: 15px;
+}
+
+.currency {
+  font-size: 1.5rem;
+  margin-right: 2px;
+  color: var(--cyan);
+  vertical-align: top;
+}
+
+.amount {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--pink-soft), var(--cyan));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.period {
+  font-size: 1rem;
+  color: var(--text-gray);
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--text-gray);
+}
+
+/* Features */
+.card-body {
+  padding: 30px;
+  flex-grow: 1;
+}
+
+.features {
+  list-style: none;
+}
+
+.features li {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.features li i {
+  margin-right: 12px;
+  font-size: 0.85rem;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.features li i.fa-check {
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.15);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.features li i.fa-times {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.features li.disabled {
+  opacity: 0.5;
+  color: var(--text-gray);
+}
+
+/* Buttons */
+.card-footer {
+  padding: 20px 30px 35px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
+  border-radius: 50px 50px 0 0;
+  pointer-events: none;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Accent button — градиент как на референсе */
+.btn-accent {
+  background: linear-gradient(135deg, var(--purple-deep), var(--blue), var(--cyan));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  box-shadow:
+    0 8px 25px rgba(124, 58, 237, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, var(--purple), var(--pink), var(--cyan));
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 12px 35px rgba(168, 85, 247, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 8px 25px rgba(124, 58, 237, 0.4),
+      0 0 0 0 rgba(168, 85, 247, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 8px 25px rgba(124, 58, 237, 0.4),
+      0 0 0 8px rgba(168, 85, 247, 0);
+  }
+}
+
+.btn-accent {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* Testimonial — тоже стекло */
+.testimonial {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.quote {
+  max-width: 700px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  padding: 40px;
+  position: relative;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.quote i {
+  background: linear-gradient(135deg, var(--pink), var(--cyan));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 2rem;
+  opacity: 0.5;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.quote p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  line-height: 1.7;
+  padding-left: 15px;
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 15px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#1a1035, #1a1035) padding-box,
+    linear-gradient(135deg, var(--pink), var(--cyan)) border-box;
+  padding: 2px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.info h4 {
+  font-size: 1.1rem;
+  margin-bottom: 3px;
+}
+
+.info p {
+  font-size: 0.9rem;
+  color: var(--cyan);
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body { padding: 30px 15px; }
+  header { margin-bottom: 30px; }
+  header h1 { font-size: 2rem; }
+  .pricing-cards {
+    grid-template-columns: 1fr;
+    margin: 0 auto 40px;
+  }
+  .card,
+  .card.popular {
+    transform: none;
+  }
+  .card:hover,
+  .card.popular:hover {
+    transform: translateY(-6px);
+  }
+  .blob { filter: blur(60px); opacity: 0.5; }
+}
